@@ -1,0 +1,24 @@
+name: Asignar pull requests
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    name: Asignar responsable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Asignar PR a OscarBermudez17
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.addAssignees({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              assignees: ['OscarBermudez17']
+            });
